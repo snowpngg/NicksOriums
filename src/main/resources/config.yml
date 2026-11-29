@@ -1,0 +1,60 @@
+# ============================================================
+#  RandomNick - configuração
+#  Textos usam MiniMessage: https://docs.advntr.dev/minimessage/format.html
+# ============================================================
+
+prefix: "<dark_gray>[<aqua>Nick<dark_gray>] <gray>"
+
+# Tempo (segundos) entre cada /nick random. Quem tem nick.bypass ignora.
+cooldown-seconds: 30
+
+# Formato do chat quando o jogador está com nick.
+# Placeholders: <nick> e <message>
+# Se você usa outro plugin de chat que já formata tudo, coloque enabled: false
+# (o nick ainda vai aparecer pelo display name do jogador).
+chat:
+  enabled: true
+  format: "<white><nick></white><dark_gray>: <gray><message>"
+
+# Integração com o TAB (tablist + nome acima da cabeça).
+# Os comandos abaixo são executados pelo console. %player% = nome real, %nick% = nick.
+tab:
+  enabled: true
+  set-commands:
+    - "tab player %player% customtabname %nick%"
+    - "tab player %player% customtagname %nick%"
+  reset-commands:
+    - "tab player %player% customtabname"
+    - "tab player %player% customtagname"
+
+# O plugin mantém uma "reserva" de nicks já verificados na Mojang para o
+# /nick random ser instantâneo. Ela é enchida em segundo plano.
+pool:
+  size: 30                      # quantos nicks manter prontos
+  fill-interval-seconds: 2.0    # intervalo entre consultas à Mojang (reinicie o servidor para mudar)
+  rate-limit-pause-seconds: 90  # pausa se a Mojang responder "muitas requisições"
+  live-attempts: 25             # tentativas na hora caso a reserva esteja vazia
+
+# Como os candidatos são gerados antes de checar se a conta existe.
+# Nomes curtos têm muito mais chance de existir.
+generator:
+  min-length: 4
+  max-length: 6
+
+messages:
+  usage: "Use <aqua>/nick random</aqua> ou <aqua>/nick off</aqua>."
+  player-only: "<red>Apenas jogadores podem usar isso."
+  no-permission: "<red>Você não tem permissão para isso."
+  searching: "Procurando um nick de conta original..."
+  changed: "Seu novo nick é <aqua><nick></aqua>!"
+  failed: "<red>Não consegui achar um nick agora. Tente de novo em instantes."
+  removed: "Nick removido. Você voltou ao normal."
+  not-using: "<red>Você não está usando nick."
+  cooldown: "<red>Aguarde <seconds>s para trocar de nick de novo."
+  busy: "<red>Já estou procurando um nick para você..."
+  revoked: "<red>Seu nick foi removido porque o dono real dessa conta entrou no servidor."
+  whois: "<aqua><nick></aqua> é na verdade <green><real></green>."
+  whois-missing: "<red>Nenhum jogador está usando esse nick."
+  whois-usage: "Use <aqua>/nick whois <nick></aqua>."
+  reloaded: "Configuração recarregada."
+  pool-info: "Reserva de nicks: <aqua><size></aqua>/<target>"

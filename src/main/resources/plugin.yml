@@ -1,0 +1,24 @@
+name: RandomNick
+version: '${project.version}'
+main: dev.randomnick.RandomNickPlugin
+api-version: '1.21'
+description: Troca seu nick por um nick aleatório de conta original (chat, tablist e acima da cabeça via TAB).
+author: RandomNick
+softdepend: [TAB, PlaceholderAPI]
+
+commands:
+  nick:
+    description: Troca ou remove seu nick aleatório
+    usage: /<command> <random|off>
+    aliases: [apelido]
+
+permissions:
+  nick.use:
+    description: Permite usar /nick random e /nick off
+    default: op
+  nick.bypass:
+    description: Ignora o cooldown do /nick random
+    default: op
+  nick.admin:
+    description: Permite usar /nick whois, /nick reload e /nick pool
+    default: op
